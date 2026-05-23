@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix dos Estudos - Professor Moreira</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#020617;
+  color:white;
+}
+
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  background:linear-gradient(180deg,#00122e,#020617 55%);
+  padding-bottom:90px;
+}
+
+.header{
+  padding:28px 16px 22px;
+  background:linear-gradient(135deg,#001a3d,#002b66,#003b8f);
+  border-radius:0 0 34px 34px;
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
+}
+
+.header h1{
+  margin:0;
+  font-size:30px;
+  font-weight:900;
+}
+
+.header p{
+  margin:10px 0 0;
+  font-size:16px;
+  line-height:1.4;
+  font-weight:bold;
+  color:#dbeafe;
+}
+
+.search{
+  margin-top:18px;
+}
+
+.search input{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:18px;
+  font-size:16px;
+  font-weight:bold;
+  outline:none;
+}
+
+.section{
+  padding:0 14px;
+  margin-top:24px;
+}
+
+.section h2{
+  font-size:22px;
+  margin:0 0 14px;
+}
+
+.row{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  padding-bottom:12px;
+}
+
+.card{
+  min-width:210px;
+  background:#071a3d;
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.cover{
+  height:240px;
+  width:100%;
+  background:linear-gradient(135deg,#003b8f,#001a3d);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:14px;
+  font-size:28px;
+  font-weight:900;
+  color:white;
+}
+
+.cover span{
+  font-size:48px;
+  display:block;
+  margin-bottom:10px;
+}
+
+.card-content{
+  padding:14px;
+}
+
+.card h3{
+  margin:0 0 8px;
+  font-size:20px;
+}
+
+.card p{
+  margin:0 0 12px;
+  color:#bfdbfe;
+  font-size:14px;
+  line-height:1.35;
+  font-weight:bold;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.buttons a{
+  text-decoration:none;
+}
+
+.buttons button{
+  width:100%;
+  border:none;
+  border-radius:14px;
+  padding:11px 6px;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.pdf{
+  background:#ffffff;
+  color:#001a3d;
+}
+
+.dicas{
+  background:#38bdf8;
+  color:#001a3d;
+}
+
+.questoes{
+  background:#1d4ed8;
+  color:#ffffff;
+}
+
+.video{
+  background:#0f172a;
+  color:#ffffff;
+  border:1px solid #38bdf8!important;
+}
+
+.footer{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:430px;
+  width:100%;
+  background:#001a3d;
+  padding:12px;
+  text-align:center;
+  font-size:14px;
+  font-weight:900;
+  color:white;
+  border-radius:22px 22px 0 0;
+}
+
+@media(max-width:380px){
+  .card{min-width:190px}
+  .cover{height:220px;font-size:24px}
+  .header h1{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <h1>🎬 Netflix dos Estudos</h1>
+    <p>Curso de Contabilidade Professor Moreira<br>
+    Plataforma rápida de revisão para o CFC/FGV</p>
+
+    <div class="search">
+      <input type="text" id="searchInput" placeholder="🔎 Pesquisar matéria..." onkeyup="filterCards()">
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📚 Matérias principais</h2>
+
+    <div class="row">
+
+      <div class="card" data-title="contabilidade geral">
+        <a href="pdfs/contabilidade-geral.pdf" target="_blank">
+          <div class="cover"><div><span>📘</span>Contabilidade Geral</div></div>
+        </a>
+        <div class="card-content">
+          <h3>Contabilidade Geral</h3>
+          <p>Patrimônio, contas, lançamentos, fatos contábeis e demonstrações.</p>
+          <div class="buttons">
+            <a href="pdfs/contabilidade-geral.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-contabilidade-geral.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-contabilidade-geral.html"><button class="questoes">Questões</button></a>
+            <a href="videos-contabilidade-geral.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-title="contabilidade de custos custos">
+        <a href="pdfs/contabilidade-custos.pdf" target="_blank">
+          <div class="cover"><div><span>🏭</span>Custos</div></div>
+        </a>
+        <div class="card-content">
+          <h3>Contabilidade de Custos</h3>
+          <p>Gasto, custo, despesa, perdas, custeio, margem e ponto de equilíbrio.</p>
+          <div class="buttons">
+            <a href="pdfs/contabilidade-custos.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-custos.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-custos.html"><button class="questoes">Questões</button></a>
+            <a href="videos-custos.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-title="auditoria">
+        <a href="pdfs/auditoria.pdf" target="_blank">
+          <div class="cover"><div><span>🔎</span>Auditoria</div></div>
+        </a>
+        <div class="card-content">
+          <h3>Auditoria</h3>
+          <p>Planejamento, evidência, risco, documentação e relatório do auditor.</p>
+          <div class="buttons">
+            <a href="pdfs/auditoria.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-auditoria.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-auditoria.html"><button class="questoes">Questões</button></a>
+            <a href="videos-auditoria.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>⚖️ Normas e CPCs</h2>
+
+    <div class="row">
+
+      <div class="card" data-title="pericia contabil">
+        <a href="pdfs/pericia-contabil.pdf" target="_blank">
+          <div class="cover"><div><span>⚖️</span>Perícia Contábil</div></div>
+        </a>
+        <div class="card-content">
+          <h3>Perícia Contábil</h3>
+          <p>Perito, laudo, parecer, quesitos, diligências e NBC TP 01.</p>
+          <div class="buttons">
+            <a href="pdfs/pericia-contabil.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-pericia.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-pericia.html"><button class="questoes">Questões</button></a>
+            <a href="videos-pericia.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-title="cpc pronunciamentos contabeis">
+        <a href="pdfs/cpcs-essenciais.pdf" target="_blank">
+          <div class="cover"><div><span>📑</span>CPCs Essenciais</div></div>
+        </a>
+        <div class="card-content">
+          <h3>CPCs Essenciais</h3>
+          <p>CPC 00, CPC 01, CPC 16, CPC 26, CPC 27, CPC 31 e outros.</p>
+          <div class="buttons">
+            <a href="pdfs/cpcs-essenciais.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-cpcs.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-cpcs.html"><button class="questoes">Questões</button></a>
+            <a href="videos-cpcs.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-title="contabilidade publica">
+        <a href="pdfs/contabilidade-publica.pdf" target="_blank">
+          <div class="cover"><div><span>🏛️</span>Contabilidade Pública</div></div>
+        </a>
+        <div class="card-content">
+          <h3>Contabilidade Pública</h3>
+          <p>PCASP, receitas, despesas, orçamento público e demonstrações públicas.</p>
+          <div class="buttons">
+            <a href="pdfs/contabilidade-publica.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-publica.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-publica.html"><button class="questoes">Questões</button></a>
+            <a href="videos-publica.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🔥 Revisão de véspera</h2>
+
+    <div class="row">
+
+      <div class="card" data-title="revisao vespera cfc fgv">
+        <a href="pdfs/revisao-vespera.pdf" target="_blank">
+          <div class="cover"><div><span>⚡</span>Revisão de Véspera</div></div>
+        </a>
+        <div class="card-content">
+          <h3>Revisão de Véspera</h3>
+          <p>Dicas finais, pegadinhas, fórmulas e assuntos mais cobrados.</p>
+          <div class="buttons">
+            <a href="pdfs/revisao-vespera.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-vespera.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-vespera.html"><button class="questoes">Questões</button></a>
+            <a href="videos-vespera.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-title="questoes fgv cfc">
+        <a href="pdfs/questoes-fgv-cfc.pdf" target="_blank">
+          <div class="cover"><div><span>📝</span>Questões FGV/CFC</div></div>
+        </a>
+        <div class="card-content">
+          <h3>Questões FGV/CFC</h3>
+          <p>Treino com questões objetivas, comentários e revisão por assunto.</p>
+          <div class="buttons">
+            <a href="pdfs/questoes-fgv-cfc.pdf" target="_blank"><button class="pdf">PDF</button></a>
+            <a href="dicas-questoes.html"><button class="dicas">Dicas</button></a>
+            <a href="questoes-fgv-cfc.html"><button class="questoes">Questões</button></a>
+            <a href="videos-questoes.html"><button class="video">Vídeo</button></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    Curso de Contabilidade Professor Moreira<br>
+    WhatsApp: (61) 98532-3574
+  </div>
+
+</div>
+
+<script>
+function filterCards(){
+  const term = document.getElementById("searchInput").value.toLowerCase();
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card=>{
+    const title = card.getAttribute("data-title");
+    card.style.display = title.includes(term) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
